@@ -5,24 +5,36 @@
   const list = (arr, fn) => (arr || []).map(fn).join("");
   const initials = p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
 
+  // Icons you can use in data.js -> expertise -> icon
+  const ICONS = {
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>',
+    wind: '<path d="M12 12v10"/><circle cx="12" cy="9" r="1.5"/><path d="M12 7.5V2M13.3 9.8l4.7 2.7M10.7 9.8 6 12.5"/>',
+    gauge: '<path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 18 4-6"/>',
+    car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".5"/><circle cx="16.5" cy="13" r=".5"/>',
+    cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
+    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'
+  };
+  const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.bolt}</svg>`;
+
   // Identity
-  $("monogram").textContent = initials;
-  $("mark-name").textContent = p.name;
+  document.querySelectorAll(".nm").forEach((el) => { el.textContent = p.name; });
+  $("glance-sub").textContent = `${p.title} · ${p.location}`;
   $("name").textContent = p.name;
   $("title").textContent = p.title;
   $("headline").textContent = p.headline;
   $("location").textContent = p.location;
   $("intro").textContent = p.intro;
   $("year").textContent = new Date().getFullYear();
-  $("foot-name").textContent = p.name;
   $("portrait").innerHTML = p.photo
     ? `<img src="${esc(p.photo)}" alt="Portrait of ${esc(p.name)}">`
-    : `<span>${esc(initials)}</span>`;
+    : `<span role="img" aria-label="${esc(p.name)}">${esc(initials)}</span>`;
 
   // At a glance
   $("glance").innerHTML = list(p.glance, (g) => `<div><dt>${esc(g.label)}</dt><dd>${esc(g.value)}</dd></div>`);
 
-  // Calls to action
+  // Buttons
   const L = p.links || {};
   const links = [
     L.email && [`mailto:${L.email}`, "Get in touch", "primary"],
@@ -31,36 +43,37 @@
     L.github && [L.github, "GitHub"],
     L.cv && [L.cv, "Download CV"]
   ].filter(Boolean);
-  const cta = links.map(([href, label, kind]) => {
+  const cta = (emailLabel) => links.map(([href, label, kind]) => {
     const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
-    return `<a class="btn ${kind || ""}" href="${esc(href)}"${ext}>${esc(label)}</a>`;
+    const text = kind === "primary" && emailLabel ? emailLabel : label;
+    return `<a class="btn press ${kind || ""}" href="${esc(href)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(text)}</a>`;
   }).join("");
-  $("hero-cta").innerHTML = cta;
-  $("contact-cta").innerHTML = cta;
+  $("hero-cta").innerHTML = cta();
+  $("contact-cta").innerHTML = cta(`Email ${p.name}`);
 
   // Stats
-  $("stats").innerHTML = list(p.stats, (s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`);
+  $("stats").innerHTML = list(p.stats, (s) => `<div class="stat glass press"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`);
 
   // Profile
   $("about").innerHTML = list([].concat(p.about || []), (para) => `<p>${esc(para)}</p>`);
 
   // Expertise
-  $("expertise-list").innerHTML = list(p.expertise, (e, i) => `
-    <article class="exp-card">
-      <span class="exp-num">${String(i + 1).padStart(2, "0")}</span>
+  $("expertise-list").innerHTML = list(p.expertise, (e) => `
+    <article class="exp-card glass press reveal">
+      <div class="exp-icon">${icon(e.icon)}</div>
       <h3>${esc(e.title)}</h3>
       <p>${esc(e.text)}</p>
     </article>`);
 
   // Experience
   $("exp").innerHTML = list(p.experience, (e) => `
-    <li>
-      <div class="t-meta">
-        <span class="t-period">${esc(e.period)}</span>
-        <span class="t-loc">${esc(e.location)}</span>
+    <li class="job glass press reveal">
+      <div>
+        <p class="job-when">${esc(e.period)}</p>
+        <p class="job-where">${esc(e.location)}</p>
       </div>
-      <div class="t-body">
-        <p class="t-company">${esc(e.company)}</p>
+      <div>
+        <p class="job-company">${esc(e.company)}</p>
         <h3>${esc(e.role)}</h3>
         ${(e.points || []).length ? `<ul>${list(e.points, (pt) => `<li>${esc(pt)}</li>`)}</ul>` : ""}
       </div>
@@ -68,8 +81,8 @@
 
   // Projects
   $("proj").innerHTML = list(p.projects, (pr) => `
-    <article class="project">
-      <p class="t-company">${esc(pr.org)}</p>
+    <article class="project glass press reveal">
+      <p class="job-company">${esc(pr.org)}</p>
       <h3>${pr.link ? `<a href="${esc(pr.link)}" target="_blank" rel="noopener">${esc(pr.title)}</a>` : esc(pr.title)}</h3>
       <p>${esc(pr.description)}</p>
       <ul class="tags">${list(pr.tags, (t) => `<li>${esc(t)}</li>`)}</ul>
@@ -78,19 +91,18 @@
   // Education
   $("edu").innerHTML = list(p.education, (e) => `
     <li>
-      <span class="e-period">${esc(e.period)}</span>
+      <span class="edu-when">${esc(e.period)}</span>
       <div>
         <h3>${esc(e.school)}</h3>
-        <p>${esc(e.degree)}</p>
-        <p class="e-place">${esc(e.place)}</p>
+        <p>${esc(e.degree)} · ${esc(e.place)}</p>
       </div>
     </li>`);
 
-  // Languages
+  // Languages (level 1–5 shown as a bar)
   $("langs").innerHTML = list(p.languages, (l) => `
     <li>
       <span class="l-name">${esc(l.name)}</span>
-      <span class="l-dots" aria-label="${esc(l.note)}">${[1, 2, 3, 4, 5].map((n) => `<i class="${n <= l.level ? "on" : ""}"></i>`).join("")}</span>
+      <span class="l-bar" aria-label="${esc(l.note)}"><i style="width:${Math.max(0, Math.min(5, l.level)) * 20}%"></i></span>
       <span class="l-note">${esc(l.note)}</span>
     </li>`);
 
@@ -102,16 +114,20 @@
     $("certs-head").hidden = true;
   }
 
-  // Theme toggle (remembered per browser)
+  // iOS-style theme switch (remembered per browser)
   const root = document.documentElement;
-  try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (_) {}
-  $("theme").addEventListener("click", () => {
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+  const sw = $("theme");
+  const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  const sync = () => sw.setAttribute("aria-checked", String(isDark()));
+  sync();
+  sw.addEventListener("click", () => {
+    root.dataset.theme = isDark() ? "light" : "dark";
     try { localStorage.setItem("theme", root.dataset.theme); } catch (_) {}
+    sync();
   });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
 
-  // Active nav link + reveal on scroll
+  // Highlight current section in the menu
   const navLinks = [...document.querySelectorAll(".menu a")];
   const spy = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
@@ -120,6 +136,9 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
-  const reveal = new IntersectionObserver((entries) => entries.forEach((en) => en.isIntersecting && en.target.classList.add("in")), { threshold: 0.08 });
-  document.querySelectorAll(".section, .stats").forEach((el) => reveal.observe(el));
+  // Fade-in on scroll
+  const reveal = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add("in"); reveal.unobserve(en.target); }
+  }), { threshold: 0.1 });
+  document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
 })();
