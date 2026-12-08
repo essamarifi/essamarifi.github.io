@@ -1,0 +1,145 @@
+// ============================================================
+//  EDIT THIS FILE ONLY — all portfolio content lives here.
+//  Empty lists/fields are hidden automatically.
+// ============================================================
+window.PROFILE = {
+  name: "Essam Arifi",
+  title: "Electrical Engineer",
+  headline: "Power Electronics · Energy Storage · Renewable Energy Systems",
+  location: "Arnhem, the Netherlands",
+  photo: "", // e.g. "assets/photo.jpg" — leave empty to show monogram
+  intro:
+    "Electrical engineer working at the intersection of power electronics, battery energy storage and renewable generation, with experience spanning industrial testing, wind energy and applied research.",
+
+  about: [
+    "I am an electrical engineer focused on the technologies that make the energy transition work: power conversion, battery energy storage and the testing that proves grid and generation equipment is safe and reliable.",
+    "Today I work as an Electrical Test & Maintenance Engineer at KEMA Labs in Arnhem. Before that I was an Electrical Test Engineer at ENERCON, a wind turbine manufacturer, and a researcher at Eindhoven University of Technology, where I developed a connected smart battery management system with DC-DC active cell balancing and cloud-based AI to extend battery lifetime and reliability.",
+    "My training spans five universities in China, France, Italy and Germany, covering electrical engineering and automation, electric vehicle propulsion and control, and power electronics. I work in six languages."
+  ],
+
+  glance: [
+    { label: "Current role", value: "Electrical Test & Maintenance Engineer, KEMA Labs" },
+    { label: "Focus", value: "Power electronics, energy storage, renewables" },
+    { label: "Education", value: "MEng, Kiel University · BEng, NCEPU" },
+    { label: "Languages", value: "Arabic, English, Chinese, German, French, Italian" }
+  ],
+
+  links: {
+    email: "essamarifi3@outlook.com",
+    linkedin: "https://www.linkedin.com/in/essam-arifi-00291b1b1/",
+    researchgate: "https://www.researchgate.net/profile/Essam-Arifi",
+    github: "", // add your GitHub profile URL to show a link
+    cv: ""      // e.g. "assets/Essam-Arifi-CV.pdf"
+  },
+
+  stats: [
+    { value: "8+", label: "Years in engineering & research" },
+    { value: "6", label: "Countries of study & work" },
+    { value: "5", label: "Universities" },
+    { value: "6", label: "Working languages" }
+  ],
+
+  expertise: [
+    { title: "Power Electronics", text: "DC-DC converters, DC-AC / AC-DC inverters and power conversion for storage and generation." },
+    { title: "Battery Energy Storage", text: "Battery management systems, active cell balancing and battery state estimation (UKF)." },
+    { title: "Wind & Renewable Energy", text: "Electrical testing experience in the wind energy sector with ENERCON." },
+    { title: "Electrical Testing & Maintenance", text: "Test execution, equipment maintenance, observation and technical reporting at KEMA Labs." },
+    { title: "E-Mobility Systems", text: "Electric vehicle propulsion and control, from academic training at École Centrale de Nantes." },
+    { title: "Smart & Connected Systems", text: "Cloud-connected hardware and AI-assisted monitoring for longer equipment lifetime." }
+  ],
+
+  experience: [
+    {
+      role: "Electrical Test & Maintenance Engineer",
+      company: "KEMA Labs",
+      period: "Oct 2025 — Present",
+      location: "Arnhem, Netherlands",
+      points: []
+    },
+    {
+      role: "Electrical Test Engineer",
+      company: "ENERCON",
+      period: "Feb 2025 — Apr 2025",
+      location: "Netherlands",
+      points: []
+    },
+    {
+      role: "Electrical Engineer Researcher",
+      company: "Eindhoven University of Technology",
+      period: "Nov 2023 — Jan 2025",
+      location: "Eindhoven, Netherlands",
+      points: [
+        "Developed a connected smart battery management system (BMS) with DC-DC active cell balancing.",
+        "Integrated cloud-based AI services and enhanced hardware capabilities to increase battery lifetime and reliability."
+      ]
+    },
+    {
+      role: "Research Assistant (Hiwi)",
+      company: "Kiel University",
+      period: "Jan 2023 — Apr 2023",
+      location: "Kiel, Germany",
+      points: [
+        "Worked on DC-DC and DC-AC converters.",
+        "Battery state estimation using nonlinear unscented filtering on an RRC battery model."
+      ]
+    },
+    {
+      role: "Electrical Engineer (Intern)",
+      company: "ABB",
+      period: "Dec 2020 — Jun 2021",
+      location: "Malaysia",
+      points: ["Seven-month engineering internship that formed the basis of my bachelor's thesis."]
+    },
+    {
+      role: "Research & Development Engineer",
+      company: "Pactera",
+      period: "Jan 2018 — Sep 2020",
+      location: "Beijing, China",
+      points: ["Printer machine development."]
+    }
+  ],
+
+  projects: [
+    {
+      title: "Connected Smart Battery Management System",
+      org: "Eindhoven University of Technology",
+      description: "BMS with DC-DC active cell balancing and cloud-based AI services, designed to extend battery lifetime and reliability in energy storage applications.",
+      tags: ["BMS", "Active balancing", "Power electronics", "AI"],
+      link: ""
+    },
+    {
+      title: "Nonlinear Battery State Estimation",
+      org: "Kiel University",
+      description: "Unscented filtering applied to an RRC battery model, alongside DC-DC and DC-AC converter work.",
+      tags: ["UKF", "Battery modelling", "Converters"],
+      link: ""
+    },
+    {
+      title: "Industrial Internship Thesis",
+      org: "ABB Malaysia",
+      description: "Bachelor's thesis documenting the engineering work and lessons from a seven-month internship at ABB.",
+      tags: ["Thesis", "Industry"],
+      link: ""
+    }
+  ],
+
+  education: [
+    { degree: "MEng, Electrical Engineering and Information Technology", school: "Kiel University", place: "Germany", period: "2022 — 2023" },
+    { degree: "Master's studies, Mathematics and Computer Science", school: "Università degli Studi dell'Aquila", place: "Italy", period: "2022" },
+    { degree: "MEng, Electric Vehicle Propulsion and Control Systems", school: "École Centrale de Nantes", place: "France", period: "2021 — 2022" },
+    { degree: "BEng, Electrical Engineering and Automation", school: "North China Electric Power University", place: "China", period: "2017 — 2021" },
+    { degree: "Diploma, Electronic Engineering and Information", school: "Zhejiang Normal University", place: "China", period: "2016 — 2017" }
+  ],
+
+  certifications: [],
+
+  // level: 1–5
+  languages: [
+    { name: "Arabic", level: 5, note: "Native" },
+    { name: "English", level: 4, note: "Full professional" },
+    { name: "Chinese", level: 4, note: "Full professional" },
+    { name: "German", level: 3, note: "Limited working" },
+    { name: "French", level: 3, note: "Limited working" },
+    { name: "Italian", level: 1, note: "Elementary" }
+  ]
+};
