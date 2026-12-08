@@ -10,13 +10,13 @@
   <link rel="canonical" href="https://essamarifi.github.io/" />
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Essam Arifi" />
-  <meta property="og:title" content="Essam Arifi — Electrical Engineer" />
+  <meta property="og:title" content="Essam Arifi — Consulting Electrical Test Engineer" />
   <meta property="og:description" content="Portfolio of Essam Arifi: power electronics, energy storage and renewable energy systems." />
   <meta property="og:url" content="https://essamarifi.github.io/" />
   <meta property="profile:first_name" content="Essam" />
   <meta property="profile:last_name" content="Arifi" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Essam Arifi — Electrical Engineer" />
+  <meta name="twitter:title" content="Essam Arifi — Consulting Electrical Test Engineer" />
   <meta name="apple-mobile-web-app-title" content="Essam Arifi" />
   <meta name="application-name" content="Essam Arifi" />
   <meta name="theme-color" content="#f3ede3" media="(prefers-color-scheme: light)" />
@@ -30,7 +30,7 @@
     "name": "Essam Arifi",
     "givenName": "Essam",
     "familyName": "Arifi",
-    "jobTitle": "Electrical Engineer",
+    "jobTitle": "Consulting Electrical Test Engineer",
     "url": "https://essamarifi.github.io/",
     "worksFor": { "@type": "Organization", "name": "KEMA Labs" },
     "address": { "@type": "PostalAddress", "addressLocality": "Arnhem", "addressCountry": "NL" },
@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- After changing style.css / data.js / script.js, raise ?v= so browsers load the new version -->
-  <link rel="stylesheet" href="style.css?v=4" />
+  <link rel="stylesheet" href="style.css?v=5" />
   <script>
     // Apply the saved theme before the page paints (prevents a flash)
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -54,16 +54,8 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#top" class="brand" aria-label="Essam Arifi — home"><img src="favicon.svg" alt="Essam Arifi logo" /><span class="nm"></span></a>
-      <nav class="menu" aria-label="Essam Arifi site sections">
-        <a href="#consult">Consult</a>
-        <a href="#profile">Profile</a>
-        <a href="#expertise">Expertise</a>
-        <a href="#experience">Experience</a>
-        <a href="#research">Research</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-      </nav>
+      <a href="#/" class="brand" aria-label="Essam Arifi — home"><img src="favicon.svg" alt="Essam Arifi logo" /><span class="nm"></span></a>
+      <nav class="menu" id="menu" aria-label="Essam Arifi site pages"></nav>
       <button id="theme" class="switch" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="knob">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
@@ -74,13 +66,23 @@
   </header>
 
   <main id="top" class="wrap">
-    <!-- HERO -->
-    <section class="hero">
-      <p class="eyebrow"><span class="nm"></span> · <span id="title"></span></p>
-      <h1 id="tagline"></h1>
-      <p class="intro" id="intro"></p>
-      <p class="specialties" id="headline"></p>
-      <div class="cta" id="hero-cta"></div>
+    <!-- ============ PAGE: HOME ============ -->
+    <section class="page" id="home">
+      <div class="hero" id="hero">
+        <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hero-inner">
+          <p class="eyebrow"><span class="nm"></span> · <span id="title"></span></p>
+          <h1 id="tagline"></h1>
+          <p class="intro" id="intro"></p>
+          <p class="specialties" id="headline"></p>
+          <div class="cta" id="hero-cta"></div>
+        </div>
+        <div class="waves" aria-hidden="true">
+          <svg class="wave w1" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 60 Q180 100 360 60 T720 60 T1080 60 T1440 60 T1800 60 T2160 60 T2520 60 T2880 60 V120 H0 Z"/></svg>
+          <svg class="wave w2" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 70 Q180 30 360 70 T720 70 T1080 70 T1440 70 T1800 70 T2160 70 T2520 70 T2880 70 V120 H0 Z"/></svg>
+          <svg class="wave w3" viewBox="0 0 2880 120" preserveAspectRatio="none"><path d="M0 80 Q180 105 360 80 T720 80 T1080 80 T1440 80 T1800 80 T2160 80 T2520 80 T2880 80 V120 H0 Z"/></svg>
+        </div>
+      </div>
 
       <div class="glance glass reveal">
         <div class="portrait" id="portrait"></div>
@@ -91,10 +93,13 @@
         </div>
       </div>
       <div class="stats reveal" id="stats"></div>
+
+      <div class="section-title explore-title reveal"><p>Explore <span class="nm"></span></p><h2>Choose where to go.</h2></div>
+      <div class="explore" id="explore"></div>
     </section>
 
-    <!-- CONSULTATION -->
-    <section class="section" id="consult">
+    <!-- ============ PAGE: CONSULT ============ -->
+    <section class="section page" id="consult" hidden>
       <div class="section-title reveal"><p>Consult <span class="nm"></span></p><h2 id="consult-heading"></h2></div>
       <div class="consult-grid">
         <div class="consult-info glass reveal">
@@ -106,7 +111,7 @@
         <form class="consult-form glass reveal" id="consult-form" method="POST">
           <input type="hidden" name="_subject" value="New consultation request — essamarifi.github.io" />
           <input type="hidden" name="_template" value="table" />
-          <input type="hidden" name="_next" value="https://essamarifi.github.io/?sent=1#consult" />
+          <input type="hidden" name="_next" value="https://essamarifi.github.io/?sent=1#/consult" />
           <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <fieldset class="field full">
@@ -136,32 +141,32 @@
       </div>
     </section>
 
-    <!-- PROFILE -->
-    <section class="section" id="profile">
+    <!-- ============ PAGE: PROFILE ============ -->
+    <section class="section page" id="profile" hidden>
       <div class="section-title reveal"><p>About <span class="nm"></span></p><h2>Engineering the energy transition.</h2></div>
       <div class="prose glass reveal" id="about"></div>
     </section>
 
-    <!-- EXPERTISE -->
-    <section class="section" id="expertise">
+    <!-- ============ PAGE: EXPERTISE ============ -->
+    <section class="section page" id="expertise" hidden>
       <div class="section-title reveal"><p><span class="nm"></span> · Expertise</p><h2>What Essam works on.</h2></div>
       <div class="expertise" id="expertise-list"></div>
     </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
+    <!-- ============ PAGE: EXPERIENCE ============ -->
+    <section class="section page" id="experience" hidden>
       <div class="section-title reveal"><p><span class="nm"></span> · Experience</p><h2>Where Essam has worked.</h2></div>
       <ol class="timeline" id="exp"></ol>
     </section>
 
-    <!-- RESEARCH -->
-    <section class="section" id="research">
+    <!-- ============ PAGE: RESEARCH ============ -->
+    <section class="section page" id="research" hidden>
       <div class="section-title reveal"><p>Research by <span class="nm"></span></p><h2>Selected projects.</h2></div>
       <div class="projects" id="proj"></div>
     </section>
 
-    <!-- EDUCATION -->
-    <section class="section" id="education">
+    <!-- ============ PAGE: EDUCATION ============ -->
+    <section class="section page" id="education" hidden>
       <div class="section-title reveal"><p><span class="nm"></span> · Education</p><h2>Five universities. Six languages.</h2></div>
       <div class="edu-grid">
         <div class="edu-card glass reveal"><ol class="edu" id="edu"></ol></div>
@@ -174,12 +179,14 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
-    <section class="contact glass reveal" id="contact">
-      <p class="contact-kicker">Contact <span class="nm"></span></p>
-      <h2>Let's build what's next in energy.</h2>
-      <p>Open to consulting projects, engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
-      <div class="cta" id="contact-cta"></div>
+    <!-- ============ PAGE: CONTACT ============ -->
+    <section class="section page" id="contact" hidden>
+      <div class="contact glass reveal">
+        <p class="contact-kicker">Contact <span class="nm"></span></p>
+        <h2>Let's build what's next in energy.</h2>
+        <p>Open to consulting projects, engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
+        <div class="cta" id="contact-cta"></div>
+      </div>
     </section>
   </main>
 
@@ -189,7 +196,10 @@
     <p class="footer-sub">The official portfolio of <span class="nm"></span></p>
   </footer>
 
-  <script src="data.js?v=4"></script>
-  <script src="script.js?v=4"></script>
+  <!-- iOS-style dock (built by script.js) -->
+  <nav class="dock" id="dock" aria-label="Quick navigation"></nav>
+
+  <script src="data.js?v=5"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
