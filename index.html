@@ -44,7 +44,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+  <!-- After changing style.css / data.js / script.js, raise ?v= so browsers load the new version -->
+  <link rel="stylesheet" href="style.css?v=4" />
   <script>
     // Apply the saved theme before the page paints (prevents a flash)
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -100,14 +101,9 @@
           <h3 class="card-title">How I can help</h3>
           <p class="consult-text" id="consult-text"></p>
           <ul class="services" id="services"></ul>
-          <p class="consult-direct">Prefer email? <a id="consult-mail" href="#"></a></p>
         </div>
 
         <form class="consult-form glass reveal" id="consult-form" method="POST">
-          <div class="sent" id="sent" role="status" hidden>
-            <strong>Thank you — your request was sent.</strong>
-            <span><span class="nm"></span> will reply to you by email.</span>
-          </div>
           <input type="hidden" name="_subject" value="New consultation request — essamarifi.github.io" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_next" value="https://essamarifi.github.io/?sent=1#consult" />
@@ -129,8 +125,12 @@
           <label class="field full"><span>Describe your issue or idea *</span><textarea name="message" rows="6" placeholder="What is the equipment or system, what is happening, and what would you like to achieve?" required></textarea></label>
 
           <div class="form-foot full">
-            <button type="submit" class="btn press primary">Send request</button>
+            <button type="submit" class="btn press primary" id="send">Send request</button>
             <p class="form-note">Your details are only used to reply to your request.</p>
+            <div class="sent" id="sent" role="status" hidden>
+              <strong>✓ Your request has already been sent.</strong>
+              <span><span class="nm"></span> will reply to you by email. You can send a new request after 24 hours.</span>
+            </div>
           </div>
         </form>
       </div>
@@ -189,7 +189,7 @@
     <p class="footer-sub">The official portfolio of <span class="nm"></span></p>
   </footer>
 
-  <script src="data.js"></script>
-  <script src="script.js"></script>
+  <script src="data.js?v=4"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
