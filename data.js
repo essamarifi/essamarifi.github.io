@@ -9,10 +9,10 @@ window.PROFILE = {
   location: "Arnhem, the Netherlands",
   photo: "", // e.g. "assets/photo.jpg" — leave empty to show monogram
   intro:
-    "Electrical engineer working at the intersection of power electronics, battery energy storage and renewable generation, with experience spanning industrial testing, wind energy and applied research.",
+    "Essam Arifi is an electrical engineer working at the intersection of power electronics, battery energy storage and renewable generation, with experience spanning industrial testing, wind energy and applied research.",
 
   about: [
-    "I am an electrical engineer focused on the technologies that make the energy transition work: power conversion, battery energy storage and the testing that proves grid and generation equipment is safe and reliable.",
+    "I'm Essam Arifi, an electrical engineer focused on the technologies that make the energy transition work: power conversion, battery energy storage and the testing that proves grid and generation equipment is safe and reliable.",
     "Today I work as an Electrical Test & Maintenance Engineer at KEMA Labs in Arnhem. Before that I was an Electrical Test Engineer at ENERCON, a wind turbine manufacturer, and a researcher at Eindhoven University of Technology, where I developed a connected smart battery management system with DC-DC active cell balancing and cloud-based AI to extend battery lifetime and reliability.",
     "My training spans five universities in China, France, Italy and Germany, covering electrical engineering and automation, electric vehicle propulsion and control, and power electronics. I work in six languages."
   ],
@@ -39,13 +39,14 @@ window.PROFILE = {
     { value: "6", label: "Working languages" }
   ],
 
+  // icon options: bolt, battery, wind, gauge, car, cloud, chip, sun
   expertise: [
-    { title: "Power Electronics", text: "DC-DC converters, DC-AC / AC-DC inverters and power conversion for storage and generation." },
-    { title: "Battery Energy Storage", text: "Battery management systems, active cell balancing and battery state estimation (UKF)." },
-    { title: "Wind & Renewable Energy", text: "Electrical testing experience in the wind energy sector with ENERCON." },
-    { title: "Electrical Testing & Maintenance", text: "Test execution, equipment maintenance, observation and technical reporting at KEMA Labs." },
-    { title: "E-Mobility Systems", text: "Electric vehicle propulsion and control, from academic training at École Centrale de Nantes." },
-    { title: "Smart & Connected Systems", text: "Cloud-connected hardware and AI-assisted monitoring for longer equipment lifetime." }
+    { icon: "bolt", title: "Power Electronics", text: "DC-DC converters, DC-AC / AC-DC inverters and power conversion for storage and generation." },
+    { icon: "battery", title: "Battery Energy Storage", text: "Battery management systems, active cell balancing and battery state estimation (UKF)." },
+    { icon: "wind", title: "Wind & Renewable Energy", text: "Electrical testing experience in the wind energy sector with ENERCON." },
+    { icon: "gauge", title: "Electrical Testing & Maintenance", text: "Test execution, equipment maintenance, observation and technical reporting at KEMA Labs." },
+    { icon: "car", title: "E-Mobility Systems", text: "Electric vehicle propulsion and control, from academic training at École Centrale de Nantes." },
+    { icon: "cloud", title: "Smart & Connected Systems", text: "Cloud-connected hardware and AI-assisted monitoring for longer equipment lifetime." }
   ],
 
   experience: [
