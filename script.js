@@ -21,10 +21,9 @@
   // Identity
   document.querySelectorAll(".nm").forEach((el) => { el.textContent = p.name; });
   $("glance-sub").textContent = `${p.title} · ${p.location}`;
-  $("name").textContent = p.name;
+  $("tagline").textContent = p.tagline || p.name;
   $("title").textContent = p.title;
   $("headline").textContent = p.headline;
-  $("location").textContent = p.location;
   $("intro").textContent = p.intro;
   $("year").textContent = new Date().getFullYear();
   $("portrait").innerHTML = p.photo
@@ -36,20 +35,44 @@
 
   // Buttons
   const L = p.links || {};
-  const links = [
-    L.email && [`mailto:${L.email}`, "Get in touch", "primary"],
+  const btn = (href, label, primary) => {
+    const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
+    return `<a class="btn press${primary ? " primary" : ""}" href="${esc(href)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(label)}</a>`;
+  };
+  const social = [
     L.linkedin && [L.linkedin, "LinkedIn"],
     L.researchgate && [L.researchgate, "ResearchGate"],
     L.github && [L.github, "GitHub"],
     L.cv && [L.cv, "Download CV"]
-  ].filter(Boolean);
-  const cta = (emailLabel) => links.map(([href, label, kind]) => {
-    const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
-    const text = kind === "primary" && emailLabel ? emailLabel : label;
-    return `<a class="btn press ${kind || ""}" href="${esc(href)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(text)}</a>`;
-  }).join("");
-  $("hero-cta").innerHTML = cta();
-  $("contact-cta").innerHTML = cta(`Email ${p.name}`);
+  ].filter(Boolean).map(([h, l]) => btn(h, l)).join("");
+  const mail = L.email ? `mailto:${L.email}` : "";
+  $("hero-cta").innerHTML = btn("#consult", "Request a consultation", true) + (mail ? btn(mail, "Email") : "") + social;
+  $("contact-cta").innerHTML = btn("#consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${p.name}`) : "") + social;
+
+  // Consultation form — sends the request by email via FormSubmit (no server needed)
+  const C = p.consult || {};
+  const form = $("consult-form");
+  if (C.email) {
+    form.action = `https://formsubmit.co/${C.email}`;
+    $("consult-mail").href = `mailto:${C.email}`;
+    $("consult-mail").textContent = C.email;
+  }
+  $("consult-heading").textContent = C.heading || "Request a consultation.";
+  $("consult-text").textContent = C.text || "";
+  $("services").innerHTML = list(C.services, (s) => `<li>${esc(s)}</li>`);
+  $("topic").innerHTML = list(C.topics, (t) => `<option>${esc(t)}</option>`);
+  // Company name is only needed for companies
+  const company = $("company");
+  const syncType = () => {
+    const isCompany = form.client_type.value === "Company";
+    $("company-field").hidden = !isCompany;
+    company.required = isCompany;
+    if (!isCompany) company.value = "";
+  };
+  form.querySelectorAll('[name="client_type"]').forEach((r) => r.addEventListener("change", syncType));
+  syncType();
+  // After sending, FormSubmit returns here with ?sent=1
+  if (new URLSearchParams(location.search).has("sent")) $("sent").hidden = false;
 
   // Stats
   $("stats").innerHTML = list(p.stats, (s) => `<div class="stat glass press"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`);
