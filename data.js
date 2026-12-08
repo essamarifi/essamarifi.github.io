@@ -14,7 +14,7 @@ window.PROFILE = {
 
   // The description under the big headline
   intro:
-    "Essam Arifi is a consulting electrical test engineer who helps companies and private clients turn ideas into working systems and solve electrical problems — across power electronics, high-voltage transformers, high-power machines and generators, battery energy storage and renewable energy.",
+    "Essam Arifi is a consulting electrical test engineer who helps companies and private clients turn ideas into working systems and solve electrical problems across power electronics, high-voltage transformers, high-power machines and generators, battery energy storage and renewable energy.",
 
   // Consultation request form (the "Consult" section near the top)
   consult: {
