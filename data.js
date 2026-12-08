@@ -19,8 +19,8 @@ window.PROFILE = {
 
   glance: [
     { label: "Current role", value: "Electrical Test & Maintenance Engineer, KEMA Labs" },
-    { label: "Focus", value: "Power electronics, energy storage, renewables" },
-    { label: "Education", value: "MEng, Kiel University · BEng, NCEPU" },
+    { label: "Focus", value: "Devlopment in Power electronics, High Voltage Transformer,High-power machines/Generators ,energy storage, Green renewables energy" },
+    { label: "career", value: "Consulting Electrical test Engineer" },
     { label: "Languages", value: "Arabic, English, Chinese, German, French, Italian" }
   ],
 
@@ -33,7 +33,7 @@ window.PROFILE = {
   },
 
   stats: [
-    { value: "8+", label: "Years in engineering & research" },
+    { value: "6+", label: "Years in engineering & research" },
     { value: "6", label: "Countries of study & work" },
     { value: "5", label: "Universities" },
     { value: "6", label: "Working languages" }
