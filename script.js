@@ -40,11 +40,24 @@
   ];
   const href = (id) => (id === "home" ? "#/" : `#/${id}`);
 
+  // Brand: the Arificom "power wordmark" (letters follow the text colour, sparks use the accent colour)
+  const brand = p.brand || p.name;
+  const LOGO = `<svg class="logo-svg" viewBox="14 14 326 96" role="img" aria-label="${esc(brand)}"><title>${esc(brand)}</title>
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
+      <g class="ink"><circle cx="42" cy="64" r="20"/><path d="M62 44V84"/><path d="M80 84V44M80 64A20 20 0 0 1 100 44"/><path d="M116 50V84"/>
+      <path d="M134 84V40A12 12 0 0 1 146 28H150M124 50H146"/><path d="M162 50V84"/><path d="M208.1 49.9A20 20 0 1 0 208.1 78.1"/>
+      <path d="M228 48A20 20 0 1 0 252 48"/><path d="M276 84V58A14 14 0 0 1 304 58V84M304 58A14 14 0 0 1 332 58V84"/></g>
+      <g class="spark"><path d="M240 36V62"/><polyline points="119,20 112,32 120,32 113,42" stroke-width="4"/><polyline points="165,20 158,32 166,32 159,42" stroke-width="4"/>
+      <path d="M22 102C40 94 52 94 70 102S100 110 118 102S148 94 166 102S196 110 214 102S244 94 262 102S292 110 310 102S330 96 336 100" stroke-width="3"/></g>
+    </g></svg>`;
+  document.querySelectorAll(".logo").forEach((el) => { el.innerHTML = LOGO; });
+  document.querySelectorAll(".bn").forEach((el) => { el.textContent = brand; });
+  document.querySelectorAll(".bl").forEach((el) => { el.textContent = p.brandLine || p.title; });
+
   // Identity
   document.querySelectorAll(".nm").forEach((el) => { el.textContent = p.name; });
   $("glance-sub").textContent = `${p.title} · ${p.location}`;
   $("tagline").textContent = p.tagline || p.name;
-  $("title").textContent = p.title;
   $("headline").textContent = p.headline;
   $("intro").textContent = p.intro;
   $("year").textContent = new Date().getFullYear();
@@ -59,7 +72,7 @@
   const L = p.links || {};
   const btn = (url, label, primary) => {
     const ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
-    return `<a class="btn press${primary ? " primary" : ""}" href="${esc(url)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(label)}</a>`;
+    return `<a class="btn press${primary ? " primary" : ""}" href="${esc(url)}"${ext} title="${esc(brand)} · ${esc(label)}">${esc(label)}</a>`;
   };
   const social = [
     L.linkedin && [L.linkedin, "LinkedIn"],
@@ -69,7 +82,7 @@
   ].filter(Boolean).map(([h, l]) => btn(h, l)).join("");
   const mail = L.email ? `mailto:${L.email}` : "";
   $("hero-cta").innerHTML = btn("#/consult", "Request a consultation", true) + btn("#/profile", "Discover more") + social;
-  $("contact-cta").innerHTML = btn("#/consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${p.name}`) : "") + social;
+  $("contact-cta").innerHTML = btn("#/consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${brand}`) : "") + social;
 
   // Top menu, dock and "Explore" cards — all built from PAGES
   $("menu").innerHTML = list(PAGES.slice(1), (pg) => `<a href="${href(pg.id)}" data-page="${pg.id}">${esc(pg.label)}</a>`);
@@ -233,7 +246,7 @@
       if (on) { s.classList.remove("enter"); void s.offsetWidth; s.classList.add("enter"); }
     });
     document.querySelectorAll("[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === id));
-    document.title = id === "home" ? baseTitle : `${pg.label} · ${p.name}`;
+    document.title = id === "home" ? baseTitle : `${pg.label} · ${brand}`;
     window.scrollTo(0, 0);
   };
   window.addEventListener("hashchange", showPage);
