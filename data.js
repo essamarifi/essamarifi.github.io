@@ -4,12 +4,32 @@
 // ============================================================
 window.PROFILE = {
   name: "Essam Arifi",
-  title: "Electrical Engineer",
-  headline: "Power Electronics · Energy Storage · Renewable Energy Systems",
+  title: "Consulting Electrical Test Engineer",
+  headline: "Power Electronics · High-Voltage Testing · Energy Storage · Renewable Energy",
   location: "Arnhem, the Netherlands",
   photo: "", // e.g. "assets/photo.jpg" — leave empty to show monogram
+
+  // The big headline at the top of the page
+  tagline: "Here, ideas are developed, problems are solved, and concepts are brought to reality.",
+
+  // The description under the big headline
   intro:
-    "Essam Arifi is an electrical engineer working at the intersection of power electronics, battery energy storage and renewable generation, with experience spanning industrial testing, wind energy and applied research.",
+    "Essam Arifi is a consulting electrical test engineer who helps companies and private clients turn ideas into working systems and solve electrical problems — across power electronics, high-voltage transformers, high-power machines and generators, battery energy storage and renewable energy.",
+
+  // Consultation request form (the "Consult" section near the top)
+  consult: {
+    email: "essamarifi2@outlook.com", // requests are emailed to this address
+    heading: "Have an electrical challenge? Let's solve it.",
+    text: "Describe your issue or idea and I'll get back to you by email.",
+    services: [
+      "Electrical testing & commissioning",
+      "Troubleshooting & failure analysis",
+      "Power electronics & energy storage design review",
+      "High-voltage transformers, machines & generators",
+      "Renewable energy & grid connection questions"
+    ],
+    topics: ["Testing", "Troubleshooting", "Design / development", "Idea or prototype", "Other"]
+  },
 
   about: [
     "I'm Essam Arifi, an electrical engineer focused on the technologies that make the energy transition work: power conversion, battery energy storage and the testing that proves grid and generation equipment is safe and reliable.",
@@ -19,13 +39,13 @@ window.PROFILE = {
 
   glance: [
     { label: "Current role", value: "Electrical Test & Maintenance Engineer, KEMA Labs" },
-    { label: "Focus", value: "Devlopment in Power electronics, High Voltage Transformer,High-power machines/Generators ,energy storage, Green renewables energy" },
-    { label: "career", value: "Consulting Electrical Test Engineer" },
+    { label: "Focus", value: "Development in power electronics, high-voltage transformers, high-power machines/generators, energy storage and green renewable energy" },
+    { label: "Career", value: "Consulting Electrical Test Engineer" },
     { label: "Languages", value: "Arabic, English, Chinese, German, French, Italian" }
   ],
 
   links: {
-    email: "essamarifi3@outlook.com",
+    email: "essamarifi2@outlook.com",
     linkedin: "https://www.linkedin.com/in/essam-arifi-00291b1b1/",
     researchgate: "https://www.researchgate.net/profile/Essam-Arifi",
     github: "", // add your GitHub profile URL to show a link
