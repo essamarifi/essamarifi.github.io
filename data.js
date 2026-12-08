@@ -20,7 +20,7 @@ window.PROFILE = {
   glance: [
     { label: "Current role", value: "Electrical Test & Maintenance Engineer, KEMA Labs" },
     { label: "Focus", value: "Devlopment in Power electronics, High Voltage Transformer,High-power machines/Generators ,energy storage, Green renewables energy" },
-    { label: "career", value: "Consulting Electrical test Engineer" },
+    { label: "career", value: "Consulting Electrical Test Engineer" },
     { label: "Languages", value: "Arabic, English, Chinese, German, French, Italian" }
   ],
 
