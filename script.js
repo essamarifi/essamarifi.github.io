@@ -46,17 +46,13 @@
     L.cv && [L.cv, "Download CV"]
   ].filter(Boolean).map(([h, l]) => btn(h, l)).join("");
   const mail = L.email ? `mailto:${L.email}` : "";
-  $("hero-cta").innerHTML = btn("#consult", "Request a consultation", true) + (mail ? btn(mail, "Email") : "") + social;
+  $("hero-cta").innerHTML = btn("#consult", "Request a consultation", true) + social;
   $("contact-cta").innerHTML = btn("#consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${p.name}`) : "") + social;
 
   // Consultation form — sends the request by email via FormSubmit (no server needed)
   const C = p.consult || {};
   const form = $("consult-form");
-  if (C.email) {
-    form.action = `https://formsubmit.co/${C.email}`;
-    $("consult-mail").href = `mailto:${C.email}`;
-    $("consult-mail").textContent = C.email;
-  }
+  if (C.email) form.action = `https://formsubmit.co/${C.email}`;
   $("consult-heading").textContent = C.heading || "Request a consultation.";
   $("consult-text").textContent = C.text || "";
   $("services").innerHTML = list(C.services, (s) => `<li>${esc(s)}</li>`);
@@ -71,8 +67,30 @@
   };
   form.querySelectorAll('[name="client_type"]').forEach((r) => r.addEventListener("change", syncType));
   syncType();
-  // After sending, FormSubmit returns here with ?sent=1
-  if (new URLSearchParams(location.search).has("sent")) $("sent").hidden = false;
+  // One request per visitor per 24 hours.
+  // After a successful send, FormSubmit returns here with ?sent=1 — remember it in this browser.
+  const KEY = "consultSentAt", DAY = 24 * 60 * 60 * 1000;
+  const params = new URLSearchParams(location.search);
+  if (params.has("sent")) {
+    try { localStorage.setItem(KEY, String(Date.now())); } catch (_) {}
+    params.delete("sent");
+    history.replaceState(null, "", location.pathname + (params.toString() ? "?" + params : "") + location.hash);
+  }
+  let sentAt = 0;
+  try { sentAt = Number(localStorage.getItem(KEY)) || 0; } catch (_) {}
+  const lockForm = () => {
+    form.classList.add("done");
+    form.querySelectorAll("input, select, textarea, button").forEach((el) => { el.disabled = true; });
+    $("sent").hidden = false;
+  };
+  if (sentAt && Date.now() - sentAt < DAY) lockForm();
+  // Block double-clicks while the request is being sent
+  form.addEventListener("submit", (ev) => {
+    if (form.classList.contains("done") || form.dataset.sending) { ev.preventDefault(); return; }
+    form.dataset.sending = "1";
+    $("send").textContent = "Sending…";
+    setTimeout(() => { $("send").disabled = true; }, 0);
+  });
 
   // Stats
   $("stats").innerHTML = list(p.stats, (s) => `<div class="stat glass press"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`);
