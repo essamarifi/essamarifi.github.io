@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Essam Arifi — Consulting Electrical Test Engineer | Essam Arifi Portfolio</title>
-  <meta name="description" content="Essam Arifi is a consulting electrical test engineer in the Netherlands: power electronics, high-voltage testing, energy storage and renewable energy. Request a consultation." />
+  <title>Arificom — Electrical Engineering &amp; Consulting by Essam Arifi</title>
+  <meta name="description" content="Arificom — electrical engineering and consulting by Essam Arifi, a consulting electrical test engineer in the Netherlands: power electronics, high-voltage testing, energy storage and renewable energy. Request a consultation." />
   <meta name="author" content="Essam Arifi" />
-  <meta name="keywords" content="Essam Arifi, Essam Arifi engineer, Essam Arifi portfolio, electrical engineer, power electronics, energy storage, renewable energy" />
+  <meta name="keywords" content="Arificom, Arificom engineering, Essam Arifi, Essam Arifi engineer, Essam Arifi portfolio, electrical engineer, power electronics, energy storage, renewable energy" />
   <link rel="canonical" href="https://essamarifi.github.io/" />
-  <meta property="og:type" content="profile" />
-  <meta property="og:site_name" content="Essam Arifi" />
-  <meta property="og:title" content="Essam Arifi — Consulting Electrical Test Engineer" />
-  <meta property="og:description" content="Portfolio of Essam Arifi: power electronics, energy storage and renewable energy systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Arificom" />
+  <meta property="og:title" content="Arificom — Electrical Engineering &amp; Consulting" />
+  <meta property="og:description" content="Arificom by Essam Arifi: power electronics, energy storage and renewable energy systems." />
   <meta property="og:url" content="https://essamarifi.github.io/" />
   <meta property="profile:first_name" content="Essam" />
   <meta property="profile:last_name" content="Arifi" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Essam Arifi — Consulting Electrical Test Engineer" />
-  <meta name="apple-mobile-web-app-title" content="Essam Arifi" />
-  <meta name="application-name" content="Essam Arifi" />
+  <meta name="twitter:title" content="Arificom — Electrical Engineering &amp; Consulting" />
+  <meta name="apple-mobile-web-app-title" content="Arificom" />
+  <meta name="application-name" content="Arificom" />
   <meta name="theme-color" content="#f3ede3" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0f0d24" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -27,6 +27,7 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
+    "brand": { "@type": "Organization", "name": "Arificom", "url": "https://essamarifi.github.io/", "logo": "https://essamarifi.github.io/favicon.svg" },
     "name": "Essam Arifi",
     "givenName": "Essam",
     "familyName": "Arifi",
@@ -45,7 +46,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- After changing style.css / data.js / script.js, raise ?v= so browsers load the new version -->
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <script>
     // Apply the saved theme before the page paints (prevents a flash)
     try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
@@ -54,8 +55,8 @@
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a href="#/" class="brand" aria-label="Essam Arifi — home"><img src="favicon.svg" alt="Essam Arifi logo" /><span class="nm"></span></a>
-      <nav class="menu" id="menu" aria-label="Essam Arifi site pages"></nav>
+      <a href="#/" class="brand" aria-label="Arificom — home"><span class="logo"></span></a>
+      <nav class="menu" id="menu" aria-label="Arificom site pages"></nav>
       <button id="theme" class="switch" role="switch" aria-checked="false" aria-label="Dark mode">
         <span class="knob">
           <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
@@ -71,7 +72,7 @@
       <div class="hero" id="hero">
         <div class="orbs" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="hero-inner">
-          <p class="eyebrow"><span class="nm"></span> · <span id="title"></span></p>
+          <p class="eyebrow"><span class="bn"></span> · <span class="bl"></span></p>
           <h1 id="tagline"></h1>
           <p class="intro" id="intro"></p>
           <p class="specialties" id="headline"></p>
@@ -94,13 +95,13 @@
       </div>
       <div class="stats reveal" id="stats"></div>
 
-      <div class="section-title explore-title reveal"><p>Explore <span class="nm"></span></p><h2>Choose where to go.</h2></div>
+      <div class="section-title explore-title reveal"><p>Explore <span class="bn"></span></p><h2>Choose where to go.</h2></div>
       <div class="explore" id="explore"></div>
     </section>
 
     <!-- ============ PAGE: CONSULT ============ -->
     <section class="section page" id="consult" hidden>
-      <div class="section-title reveal"><p>Consult <span class="nm"></span></p><h2 id="consult-heading"></h2></div>
+      <div class="section-title reveal"><p>Consult <span class="bn"></span></p><h2 id="consult-heading"></h2></div>
       <div class="consult-grid">
         <div class="consult-info glass reveal">
           <h3 class="card-title">How I can help</h3>
@@ -134,7 +135,7 @@
             <p class="form-note">Your details are only used to reply to your request.</p>
             <div class="sent" id="sent" role="status" hidden>
               <strong>✓ Your request has already been sent.</strong>
-              <span><span class="nm"></span> will reply to you by email. You can send a new request after 24 hours.</span>
+              <span><span class="bn"></span> will reply to you by email. You can send a new request after 24 hours.</span>
             </div>
           </div>
         </form>
@@ -149,25 +150,25 @@
 
     <!-- ============ PAGE: EXPERTISE ============ -->
     <section class="section page" id="expertise" hidden>
-      <div class="section-title reveal"><p><span class="nm"></span> · Expertise</p><h2>What Essam works on.</h2></div>
+      <div class="section-title reveal"><p><span class="bn"></span> · Expertise</p><h2>What Arificom works on.</h2></div>
       <div class="expertise" id="expertise-list"></div>
     </section>
 
     <!-- ============ PAGE: EXPERIENCE ============ -->
     <section class="section page" id="experience" hidden>
-      <div class="section-title reveal"><p><span class="nm"></span> · Experience</p><h2>Where Essam has worked.</h2></div>
+      <div class="section-title reveal"><p><span class="bn"></span> · Experience</p><h2>Where Essam has worked.</h2></div>
       <ol class="timeline" id="exp"></ol>
     </section>
 
     <!-- ============ PAGE: RESEARCH ============ -->
     <section class="section page" id="research" hidden>
-      <div class="section-title reveal"><p>Research by <span class="nm"></span></p><h2>Selected projects.</h2></div>
+      <div class="section-title reveal"><p><span class="bn"></span> · Research</p><h2>Selected projects.</h2></div>
       <div class="projects" id="proj"></div>
     </section>
 
     <!-- ============ PAGE: EDUCATION ============ -->
     <section class="section page" id="education" hidden>
-      <div class="section-title reveal"><p><span class="nm"></span> · Education</p><h2>Five universities. Six languages.</h2></div>
+      <div class="section-title reveal"><p><span class="bn"></span> · Education</p><h2>Five universities. Six languages.</h2></div>
       <div class="edu-grid">
         <div class="edu-card glass reveal"><ol class="edu" id="edu"></ol></div>
         <div class="lang-card glass reveal">
@@ -182,7 +183,7 @@
     <!-- ============ PAGE: CONTACT ============ -->
     <section class="section page" id="contact" hidden>
       <div class="contact glass reveal">
-        <p class="contact-kicker">Contact <span class="nm"></span></p>
+        <p class="contact-kicker">Contact <span class="bn"></span></p>
         <h2>Let's build what's next in energy.</h2>
         <p>Open to consulting projects, engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
         <div class="cta" id="contact-cta"></div>
@@ -191,15 +192,15 @@
   </main>
 
   <footer class="footer">
-    <p class="signature" aria-hidden="true"><span class="nm"></span></p>
-    <p>© <span id="year"></span> <span class="nm"></span> · Electrical Engineer · Arnhem, the Netherlands</p>
-    <p class="footer-sub">The official portfolio of <span class="nm"></span></p>
+    <p class="signature logo" aria-hidden="true"></p>
+    <p>© <span id="year"></span> <span class="bn"></span> · <span class="bl"></span> · Arnhem, the Netherlands</p>
+    <p class="footer-sub">Founded by <span class="nm"></span></p>
   </footer>
 
   <!-- iOS-style dock (built by script.js) -->
   <nav class="dock" id="dock" aria-label="Quick navigation"></nav>
 
-  <script src="data.js?v=5"></script>
-  <script src="script.js?v=5"></script>
+  <script src="data.js?v=6"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
