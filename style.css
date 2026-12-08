@@ -107,6 +107,13 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .brand { display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 600; font-size: .98rem; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 26px; height: 26px; border-radius: 7px; }
+/* Arificom wordmark logo (letters = text colour, sparks = accent colour) */
+.logo { display: inline-flex; align-items: center; line-height: 0; }
+.logo-svg { height: 100%; width: auto; overflow: visible; }
+.logo .ink { stroke: currentColor; }
+.logo .spark { stroke: var(--accent); }
+.brand .logo { height: 36px; color: var(--text); }
+.brand .logo .spark path:last-child { stroke-width: 4; }
 .menu { display: flex; gap: 26px; margin-left: auto; }
 .menu a { color: var(--text); opacity: .72; font-size: .8rem; transition: opacity .2s; }
 .menu a:hover, .menu a.active { opacity: 1; text-decoration: none; }
@@ -391,8 +398,9 @@ body { padding-bottom: 110px; }
 .footer { padding: 40px 16px 40px; text-align: center; font-size: .8rem; color: var(--text-soft); overflow: hidden; }
 .footer p + p { margin-top: 4px; }
 .footer-sub { opacity: .75; }
-/* Large signature name, Apple-style */
-.signature {
+/* Large signature logo, Apple-style */
+.signature.logo { display: flex; justify-content: center; height: clamp(70px, 15vw, 170px); margin: 0 0 24px; color: var(--text); opacity: .3; }
+.signature:not(.logo) {
   margin: 0 0 20px; font-size: clamp(3rem, 13vw, 9rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1;
   white-space: nowrap;
   background: linear-gradient(180deg, color-mix(in srgb, var(--text) 22%, transparent), transparent 92%);
