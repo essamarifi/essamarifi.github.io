@@ -3,21 +3,58 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Essam Arifi — Electrical Engineer</title>
-  <meta name="description" content="Essam Arifi — Electrical Engineer in power electronics, energy storage and renewable energy systems." />
+  <title>Essam Arifi — Electrical Engineer | Essam Arifi Portfolio</title>
+  <meta name="description" content="Essam Arifi is an electrical engineer in the Netherlands specialising in power electronics, battery energy storage and renewable energy. Portfolio of Essam Arifi." />
+  <meta name="author" content="Essam Arifi" />
+  <meta name="keywords" content="Essam Arifi, Essam Arifi engineer, Essam Arifi portfolio, electrical engineer, power electronics, energy storage, renewable energy" />
+  <link rel="canonical" href="https://arifio12.github.io/" />
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Essam Arifi" />
+  <meta property="og:title" content="Essam Arifi — Electrical Engineer" />
+  <meta property="og:description" content="Portfolio of Essam Arifi: power electronics, energy storage and renewable energy systems." />
+  <meta property="og:url" content="https://arifio12.github.io/" />
+  <meta property="profile:first_name" content="Essam" />
+  <meta property="profile:last_name" content="Arifi" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Essam Arifi — Electrical Engineer" />
+  <meta name="apple-mobile-web-app-title" content="Essam Arifi" />
+  <meta name="application-name" content="Essam Arifi" />
+  <meta name="theme-color" content="#f3ede3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f0d24" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Essam Arifi",
+    "givenName": "Essam",
+    "familyName": "Arifi",
+    "jobTitle": "Electrical Engineer",
+    "url": "https://arifio12.github.io/",
+    "worksFor": { "@type": "Organization", "name": "KEMA Labs" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Arnhem", "addressCountry": "NL" },
+    "knowsAbout": ["Power electronics", "Battery energy storage", "Renewable energy", "Electrical testing"],
+    "sameAs": [
+      "https://www.linkedin.com/in/essam-arifi-00291b1b1/",
+      "https://www.researchgate.net/profile/Essam-Arifi"
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <script>
+    // Apply the saved theme before the page paints (prevents a flash)
+    try { var t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a href="#top" class="mark">
-        <span class="monogram" id="monogram"></span>
-        <span class="mark-name" id="mark-name"></span>
-      </a>
-      <nav class="menu">
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="#top" class="brand" aria-label="Essam Arifi — home"><img src="favicon.svg" alt="Essam Arifi logo" /><span class="nm"></span></a>
+      <nav class="menu" aria-label="Essam Arifi site sections">
         <a href="#profile">Profile</a>
         <a href="#expertise">Expertise</a>
         <a href="#experience">Experience</a>
@@ -25,112 +62,87 @@
         <a href="#education">Education</a>
         <a href="#contact">Contact</a>
       </nav>
-      <button id="theme" class="theme-btn" aria-label="Toggle light or dark theme">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      <button id="theme" class="switch" role="switch" aria-checked="false" aria-label="Dark mode">
+        <span class="knob">
+          <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+          <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+        </span>
       </button>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <p class="kicker" id="location"></p>
-          <h1 id="name"></h1>
-          <p class="role" id="title"></p>
-          <p class="specialties" id="headline"></p>
-          <p class="intro" id="intro"></p>
-          <div class="cta" id="hero-cta"></div>
-        </div>
-        <aside class="glance">
-          <div class="portrait" id="portrait"></div>
-          <dl id="glance"></dl>
-        </aside>
-      </div>
-      <svg class="hero-art" viewBox="0 0 600 260" aria-hidden="true" preserveAspectRatio="xMaxYMax meet">
-        <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
-          <!-- horizon -->
-          <path d="M0 250 H600" />
-          <!-- wind turbines -->
-          <g transform="translate(420 70)"><path d="M0 0 L-4 180 M0 0 L4 180" /><circle r="4" /><path d="M0 0 L0 -62 M0 0 L54 31 M0 0 L-54 31" /></g>
-          <g transform="translate(520 120)" opacity=".7"><path d="M0 0 L-3 130 M0 0 L3 130" /><circle r="3" /><path d="M0 0 L40 -25 M0 0 L1 47 M0 0 L-41 -22" /></g>
-          <!-- transmission tower -->
-          <g transform="translate(250 90)" opacity=".75"><path d="M-22 160 L0 0 L22 160 M-30 30 H30 M-38 60 H38 M-14 100 L14 60 M14 100 L-14 60 M-18 130 L18 100 M18 130 L-18 100" /></g>
-          <!-- power lines -->
-          <path d="M-10 125 Q 120 150 220 120 M-10 155 Q 120 180 212 150" opacity=".6" />
-          <path d="M280 120 Q 350 140 416 110" opacity=".6" />
-        </g>
-      </svg>
-    </section>
+      <p class="eyebrow" id="location"></p>
+      <h1 id="name"></h1>
+      <p class="role" id="title"></p>
+      <p class="specialties" id="headline"></p>
+      <p class="intro" id="intro"></p>
+      <div class="cta" id="hero-cta"></div>
 
-    <!-- STATS -->
-    <section class="wrap stats" id="stats"></section>
+      <div class="glance glass reveal">
+        <div class="portrait" id="portrait"></div>
+        <div>
+          <p class="glance-name"><span class="nm"></span></p>
+          <p class="glance-sub" id="glance-sub"></p>
+          <dl id="glance"></dl>
+        </div>
+      </div>
+      <div class="stats reveal" id="stats"></div>
+    </section>
 
     <!-- PROFILE -->
     <section class="section" id="profile">
-      <div class="wrap section-grid">
-        <header class="section-head"><span class="num">01</span><h2>Profile</h2></header>
-        <div class="section-body prose" id="about"></div>
-      </div>
+      <div class="section-title reveal"><p>About <span class="nm"></span></p><h2>Engineering the energy transition.</h2></div>
+      <div class="prose glass reveal" id="about"></div>
     </section>
 
     <!-- EXPERTISE -->
-    <section class="section tinted" id="expertise">
-      <div class="wrap section-grid">
-        <header class="section-head"><span class="num">02</span><h2>Areas of Expertise</h2></header>
-        <div class="section-body expertise" id="expertise-list"></div>
-      </div>
+    <section class="section" id="expertise">
+      <div class="section-title reveal"><p><span class="nm"></span> · Expertise</p><h2>What Essam works on.</h2></div>
+      <div class="expertise" id="expertise-list"></div>
     </section>
 
     <!-- EXPERIENCE -->
     <section class="section" id="experience">
-      <div class="wrap section-grid">
-        <header class="section-head"><span class="num">03</span><h2>Professional Experience</h2></header>
-        <ol class="section-body timeline" id="exp"></ol>
-      </div>
+      <div class="section-title reveal"><p><span class="nm"></span> · Experience</p><h2>Where Essam has worked.</h2></div>
+      <ol class="timeline" id="exp"></ol>
     </section>
 
     <!-- RESEARCH -->
-    <section class="section tinted" id="research">
-      <div class="wrap section-grid">
-        <header class="section-head"><span class="num">04</span><h2>Research &amp; Projects</h2></header>
-        <div class="section-body projects" id="proj"></div>
-      </div>
+    <section class="section" id="research">
+      <div class="section-title reveal"><p>Research by <span class="nm"></span></p><h2>Selected projects.</h2></div>
+      <div class="projects" id="proj"></div>
     </section>
 
     <!-- EDUCATION -->
     <section class="section" id="education">
-      <div class="wrap section-grid">
-        <header class="section-head"><span class="num">05</span><h2>Education &amp; Languages</h2></header>
-        <div class="section-body edu-grid">
-          <ol class="edu" id="edu"></ol>
-          <div>
-            <h3 class="sub">Languages</h3>
-            <ul class="langs" id="langs"></ul>
-            <h3 class="sub" id="certs-head">Certifications</h3>
-            <ul class="certs" id="certs"></ul>
-          </div>
+      <div class="section-title reveal"><p><span class="nm"></span> · Education</p><h2>Five universities. Six languages.</h2></div>
+      <div class="edu-grid">
+        <div class="edu-card glass reveal"><ol class="edu" id="edu"></ol></div>
+        <div class="lang-card glass reveal">
+          <h3 class="card-title">Languages</h3>
+          <ul class="langs" id="langs"></ul>
+          <h3 class="card-title" id="certs-head">Certifications</h3>
+          <ul class="certs" id="certs"></ul>
         </div>
       </div>
     </section>
 
     <!-- CONTACT -->
-    <section class="contact" id="contact">
-      <div class="wrap contact-inner">
-        <p class="kicker light">06 — Contact</p>
-        <h2>Let's discuss your next energy project.</h2>
-        <p>Open to engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
-        <div class="cta" id="contact-cta"></div>
-      </div>
+    <section class="contact glass reveal" id="contact">
+      <p class="contact-kicker">Contact <span class="nm"></span></p>
+      <h2>Let's build what's next in energy.</h2>
+      <p>Open to engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
+      <div class="cta" id="contact-cta"></div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-inner">
-      <span>© <span id="year"></span> <span id="foot-name"></span></span>
-      <span>Electrical Engineering · Renewable Energy</span>
-    </div>
+    <p class="signature" aria-hidden="true"><span class="nm"></span></p>
+    <p>© <span id="year"></span> <span class="nm"></span> · Electrical Engineer · Arnhem, the Netherlands</p>
+    <p class="footer-sub">The official portfolio of <span class="nm"></span></p>
   </footer>
 
   <script src="data.js"></script>
