@@ -4,8 +4,10 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const list = (arr, fn) => (arr || []).map(fn).join("");
   const initials = p.name.split(/\s+/).map((w) => w[0]).slice(0, 2).join("").toUpperCase();
+  const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Icons you can use in data.js -> expertise -> icon
+  // Icons (expertise icons can be used in data.js -> expertise -> icon)
   const ICONS = {
     bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
     battery: '<rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2"/><path d="M6 10v4M10 10v4"/>',
@@ -14,9 +16,29 @@
     car: '<path d="M5 16V11l2-5h10l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="13" r=".5"/><circle cx="16.5" cy="13" r=".5"/>',
     cloud: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 9a4.5 4.5 0 0 0 1 9z"/>',
     chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
-    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>'
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5"/>',
+    home: '<path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    case: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>',
+    flask: '<path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/>',
+    cap: '<path d="M2 9 12 4l10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>'
   };
   const icon = (name) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[name] || ICONS.bolt}</svg>`;
+
+  // The pages of the site, in order (label, dock icon, dock colour, short description)
+  const PAGES = [
+    { id: "home", label: "Home", icon: "home", color: "#ff9f0a", text: "" },
+    { id: "consult", label: "Consult", icon: "chat", color: "#30d158", text: "Send your electrical issue or idea." },
+    { id: "profile", label: "Profile", icon: "user", color: "#0a84ff", text: `Who ${p.name} is and what drives the work.` },
+    { id: "expertise", label: "Expertise", icon: "bolt", color: "#5e5ce6", text: "Power electronics, storage, testing and more." },
+    { id: "experience", label: "Experience", icon: "case", color: "#bf5af2", text: "KEMA Labs, ENERCON, TU/e, ABB and more." },
+    { id: "research", label: "Research", icon: "flask", color: "#ff375f", text: "Battery systems and state estimation." },
+    { id: "education", label: "Education", icon: "cap", color: "#40c8e0", text: "Five universities, six languages." },
+    { id: "contact", label: "Contact", icon: "mail", color: "#ffb340", text: "Email, LinkedIn and ResearchGate." }
+  ];
+  const href = (id) => (id === "home" ? "#/" : `#/${id}`);
 
   // Identity
   document.querySelectorAll(".nm").forEach((el) => { el.textContent = p.name; });
@@ -35,9 +57,9 @@
 
   // Buttons
   const L = p.links || {};
-  const btn = (href, label, primary) => {
-    const ext = /^https?:/.test(href) ? ' target="_blank" rel="noopener"' : "";
-    return `<a class="btn press${primary ? " primary" : ""}" href="${esc(href)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(label)}</a>`;
+  const btn = (url, label, primary) => {
+    const ext = /^https?:/.test(url) ? ' target="_blank" rel="noopener"' : "";
+    return `<a class="btn press${primary ? " primary" : ""}" href="${esc(url)}"${ext} title="${esc(p.name)} · ${esc(label)}">${esc(label)}</a>`;
   };
   const social = [
     L.linkedin && [L.linkedin, "LinkedIn"],
@@ -46,8 +68,33 @@
     L.cv && [L.cv, "Download CV"]
   ].filter(Boolean).map(([h, l]) => btn(h, l)).join("");
   const mail = L.email ? `mailto:${L.email}` : "";
-  $("hero-cta").innerHTML = btn("#consult", "Request a consultation", true) + social;
-  $("contact-cta").innerHTML = btn("#consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${p.name}`) : "") + social;
+  $("hero-cta").innerHTML = btn("#/consult", "Request a consultation", true) + btn("#/profile", "Discover more") + social;
+  $("contact-cta").innerHTML = btn("#/consult", "Request a consultation", true) + (mail ? btn(mail, `Email ${p.name}`) : "") + social;
+
+  // Top menu, dock and "Explore" cards — all built from PAGES
+  $("menu").innerHTML = list(PAGES.slice(1), (pg) => `<a href="${href(pg.id)}" data-page="${pg.id}">${esc(pg.label)}</a>`);
+  $("dock").innerHTML = list(PAGES, (pg) => `
+    <a href="${href(pg.id)}" data-page="${pg.id}" style="--c:${pg.color}" aria-label="${esc(pg.label)}">
+      ${icon(pg.icon)}<span class="tip">${esc(pg.label)}</span>
+    </a>`);
+  $("explore").innerHTML = list(PAGES.slice(1), (pg) => `
+    <a class="tile glass press reveal" href="${href(pg.id)}" style="--c:${pg.color}">
+      <span class="app-icon">${icon(pg.icon)}</span>
+      <strong>${esc(pg.label)}</strong>
+      <span>${esc(pg.text)}</span>
+    </a>`);
+
+  // Previous / next buttons at the bottom of each page
+  PAGES.forEach((pg, i) => {
+    if (i === 0) return;
+    const prev = PAGES[i - 1], next = PAGES[i + 1];
+    const nav = document.createElement("nav");
+    nav.className = "pager";
+    nav.innerHTML =
+      `<a class="btn press" href="${href(prev.id)}">← ${esc(prev.label)}</a>` +
+      (next ? `<a class="btn press primary" href="${href(next.id)}">${esc(next.label)} →</a>` : `<a class="btn press primary" href="#/">Back to home</a>`);
+    $(pg.id).appendChild(nav);
+  });
 
   // Consultation form — sends the request by email via FormSubmit (no server needed)
   const C = p.consult || {};
@@ -168,18 +215,59 @@
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", sync);
 
-  // Highlight current section in the menu
-  const navLinks = [...document.querySelectorAll(".menu a")];
-  const spy = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (en.isIntersecting) navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id));
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-  document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
-
   // Fade-in on scroll
   const reveal = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("in"); reveal.unobserve(en.target); }
   }), { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el) => reveal.observe(el));
+
+  // ---------- Pages: one section at a time (#/consult, #/experience, ...) ----------
+  const baseTitle = document.title;
+  const showPage = () => {
+    let id = location.hash.replace(/^#\/?/, "") || "home";
+    const pg = PAGES.find((x) => x.id === id) || PAGES[0];
+    id = pg.id;
+    document.querySelectorAll(".page").forEach((s) => {
+      const on = s.id === id;
+      s.hidden = !on;
+      if (on) { s.classList.remove("enter"); void s.offsetWidth; s.classList.add("enter"); }
+    });
+    document.querySelectorAll("[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === id));
+    document.title = id === "home" ? baseTitle : `${pg.label} · ${p.name}`;
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener("hashchange", showPage);
+  showPage();
+
+  // ---------- iOS-style dock: icons swell in a wave under the pointer ----------
+  const dock = $("dock");
+  const items = [...dock.querySelectorAll("a")];
+  if (canHover && !calm) {
+    dock.addEventListener("mousemove", (e) => {
+      items.forEach((it) => {
+        const r = it.getBoundingClientRect();
+        const d = Math.abs(e.clientX - (r.left + r.width / 2));
+        const s = d < 160 ? 1 + 0.6 * Math.cos((d / 160) * (Math.PI / 2)) : 1;
+        it.style.setProperty("--s", s.toFixed(3));
+      });
+    });
+    dock.addEventListener("mouseleave", () => items.forEach((it) => it.style.setProperty("--s", 1)));
+  }
+  // Little "app launch" bounce on tap
+  items.forEach((it) => it.addEventListener("click", () => {
+    it.classList.remove("bounce"); void it.offsetWidth; it.classList.add("bounce");
+  }));
+
+  // ---------- Hero: soft light that follows the pointer ----------
+  const hero = $("hero");
+  if (canHover && !calm) {
+    hero.addEventListener("pointermove", (e) => {
+      const r = hero.getBoundingClientRect();
+      hero.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      hero.style.setProperty("--my", `${e.clientY - r.top}px`);
+      hero.style.setProperty("--rx", `${((e.clientY - r.top) / r.height - 0.5) * -3}deg`);
+      hero.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 3}deg`);
+    });
+    hero.addEventListener("pointerleave", () => { hero.style.setProperty("--rx", "0deg"); hero.style.setProperty("--ry", "0deg"); });
+  }
 })();
