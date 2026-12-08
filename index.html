@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Essam Arifi — Electrical Engineer | Essam Arifi Portfolio</title>
-  <meta name="description" content="Essam Arifi is an electrical engineer in the Netherlands specialising in power electronics, battery energy storage and renewable energy. Portfolio of Essam Arifi." />
+  <title>Essam Arifi — Consulting Electrical Test Engineer | Essam Arifi Portfolio</title>
+  <meta name="description" content="Essam Arifi is a consulting electrical test engineer in the Netherlands: power electronics, high-voltage testing, energy storage and renewable energy. Request a consultation." />
   <meta name="author" content="Essam Arifi" />
   <meta name="keywords" content="Essam Arifi, Essam Arifi engineer, Essam Arifi portfolio, electrical engineer, power electronics, energy storage, renewable energy" />
   <link rel="canonical" href="https://essamarifi.github.io/" />
@@ -55,6 +55,7 @@
     <div class="wrap nav-inner">
       <a href="#top" class="brand" aria-label="Essam Arifi — home"><img src="favicon.svg" alt="Essam Arifi logo" /><span class="nm"></span></a>
       <nav class="menu" aria-label="Essam Arifi site sections">
+        <a href="#consult">Consult</a>
         <a href="#profile">Profile</a>
         <a href="#expertise">Expertise</a>
         <a href="#experience">Experience</a>
@@ -74,11 +75,10 @@
   <main id="top" class="wrap">
     <!-- HERO -->
     <section class="hero">
-      <p class="eyebrow" id="location"></p>
-      <h1 id="name"></h1>
-      <p class="role" id="title"></p>
-      <p class="specialties" id="headline"></p>
+      <p class="eyebrow"><span class="nm"></span> · <span id="title"></span></p>
+      <h1 id="tagline"></h1>
       <p class="intro" id="intro"></p>
+      <p class="specialties" id="headline"></p>
       <div class="cta" id="hero-cta"></div>
 
       <div class="glance glass reveal">
@@ -90,6 +90,50 @@
         </div>
       </div>
       <div class="stats reveal" id="stats"></div>
+    </section>
+
+    <!-- CONSULTATION -->
+    <section class="section" id="consult">
+      <div class="section-title reveal"><p>Consult <span class="nm"></span></p><h2 id="consult-heading"></h2></div>
+      <div class="consult-grid">
+        <div class="consult-info glass reveal">
+          <h3 class="card-title">How I can help</h3>
+          <p class="consult-text" id="consult-text"></p>
+          <ul class="services" id="services"></ul>
+          <p class="consult-direct">Prefer email? <a id="consult-mail" href="#"></a></p>
+        </div>
+
+        <form class="consult-form glass reveal" id="consult-form" method="POST">
+          <div class="sent" id="sent" role="status" hidden>
+            <strong>Thank you — your request was sent.</strong>
+            <span><span class="nm"></span> will reply to you by email.</span>
+          </div>
+          <input type="hidden" name="_subject" value="New consultation request — essamarifi.github.io" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="hidden" name="_next" value="https://essamarifi.github.io/?sent=1#consult" />
+          <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+          <fieldset class="field full">
+            <legend>I am contacting as</legend>
+            <div class="seg">
+              <label><input type="radio" name="client_type" value="Company" checked /><span>Company</span></label>
+              <label><input type="radio" name="client_type" value="Private" /><span>Private person</span></label>
+            </div>
+          </fieldset>
+
+          <label class="field"><span>Full name *</span><input type="text" name="name" autocomplete="name" required /></label>
+          <label class="field" id="company-field"><span>Company name *</span><input type="text" name="company" autocomplete="organization" id="company" required /></label>
+          <label class="field"><span>Email *</span><input type="email" name="email" autocomplete="email" required /></label>
+          <label class="field"><span>Phone number *</span><input type="tel" name="phone" autocomplete="tel" placeholder="+31 6 1234 5678" required /></label>
+          <label class="field full"><span>Topic</span><select name="topic" id="topic"></select></label>
+          <label class="field full"><span>Describe your issue or idea *</span><textarea name="message" rows="6" placeholder="What is the equipment or system, what is happening, and what would you like to achieve?" required></textarea></label>
+
+          <div class="form-foot full">
+            <button type="submit" class="btn press primary">Send request</button>
+            <p class="form-note">Your details are only used to reply to your request.</p>
+          </div>
+        </form>
+      </div>
     </section>
 
     <!-- PROFILE -->
@@ -134,7 +178,7 @@
     <section class="contact glass reveal" id="contact">
       <p class="contact-kicker">Contact <span class="nm"></span></p>
       <h2>Let's build what's next in energy.</h2>
-      <p>Open to engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
+      <p>Open to consulting projects, engineering roles and collaborations in power electronics, energy storage and renewable energy.</p>
       <div class="cta" id="contact-cta"></div>
     </section>
   </main>
