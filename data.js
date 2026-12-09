@@ -5,7 +5,7 @@
 // ============================================================
 window.PROFILE = {
   // Company brand (shown in the logo, menu, page titles and footer)
-  brand: "Arificom",
+  brand: "ArEVicom",
   brandLine: "Electrical engineering & consulting",
 
   // Your personal identity (shown in the intro, profile and "at a glance" card)
