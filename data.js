@@ -1,5 +1,6 @@
 // ============================================================
-//  EDIT THIS FILE ONLY — all portfolio content lives here.
+//  All portfolio content lives here (in English).
+//  Arabic, German and French versions of this text are in i18n.js.
 //  Empty lists/fields are hidden automatically.
 // ============================================================
 window.PROFILE = {
@@ -31,9 +32,39 @@ window.PROFILE = {
       "Troubleshooting & failure analysis",
       "Power electronics & energy storage design review",
       "High-voltage transformers, machines & generators",
-      "Renewable energy & grid connection questions"
+      "Renewable energy & grid connection questions",
+      "Short-term and long-term project support"
     ],
-    topics: ["Testing", "Troubleshooting", "Design / development", "Idea or prototype", "Other"]
+    topics: ["Testing", "Troubleshooting", "Design / development", "Idea or prototype", "Other"],
+
+    // Ways to work together — shown on the Consult, Expertise and Research pages.
+    // icon options: chat, clock, calendar (plus the expertise icons). "key" must stay unique.
+    engagements: [
+      {
+        key: "consult",
+        icon: "chat",
+        title: "Consultation",
+        duration: "Hours to a few days",
+        text: "Expert advice on a specific question: a test result, a failure, a design choice or a new idea.",
+        points: ["Remote or on-site session", "Clear written recommendations"]
+      },
+      {
+        key: "short",
+        icon: "clock",
+        title: "Short-term project support",
+        duration: "A few weeks to 3 months",
+        text: "Hands-on engineering for a defined task, from the first measurement to the finished result.",
+        points: ["Test campaigns & commissioning", "Troubleshooting & failure analysis", "Design reviews & prototypes"]
+      },
+      {
+        key: "long",
+        icon: "calendar",
+        title: "Long-term project support",
+        duration: "3 months and longer",
+        text: "An engineer embedded in your project, from concept through development, testing and validation.",
+        points: ["Ongoing development & R&D support", "Test planning and technical reporting", "Part-time or full-time involvement"]
+      }
+    ]
   },
 
   about: [
