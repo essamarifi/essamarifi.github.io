@@ -1,5 +1,5 @@
 // ============================================================
-//  TRANSLATIONS — English, Arabic, German and French.
+//  TRANSLATIONS — English, Dutch, Arabic, German and French.
 //
 //  ui:      the fixed words of the site (menus, buttons, form labels, page titles).
 //  content: translations of the text in data.js. Lists are matched by position:
@@ -10,6 +10,7 @@
 window.I18N = {
   languages: [
     { code: "en", label: "English", short: "EN", dir: "ltr" },
+    { code: "nl", label: "Nederlands", short: "NL", dir: "ltr" },
     { code: "ar", label: "العربية", short: "ع", dir: "rtl" },
     { code: "de", label: "Deutsch", short: "DE", dir: "ltr" },
     { code: "fr", label: "Français", short: "FR", dir: "ltr" }
@@ -84,6 +85,77 @@ window.I18N = {
         note: "Your details are only used to reply to your request.",
         sentTitle: "✓ Your request has already been sent.",
         sentText: "{brand} will reply to you by email. You can send a new request after 24 hours."
+      }
+    },
+
+    // -------------------------------------------------------- Dutch
+    nl: {
+      menuAria: "Pagina's van {brand}",
+      dockAria: "Snelle navigatie",
+      themeAria: "Donkere modus",
+      langAria: "Kies taal",
+      pages: {
+        home: { label: "Home", text: "" },
+        consult: { label: "Advies & Projecten", text: "Advies en projectondersteuning op korte en lange termijn." },
+        profile: { label: "Profiel", text: "Wie {name} is en wat het werk drijft." },
+        expertise: { label: "Expertise", text: "Vermogenselektronica, opslag, testen en meer." },
+        experience: { label: "Ervaring", text: "KEMA Labs, ENERCON, TU/e, ABB en meer." },
+        research: { label: "Onderzoek", text: "Batterijsystemen, toestandsschatting en R&D-samenwerking." },
+        education: { label: "Opleiding", text: "Vijf universiteiten, zes talen." },
+        contact: { label: "Contact", text: "E-mail, LinkedIn en ResearchGate." }
+      },
+      exploreKicker: "Ontdek {brand}",
+      exploreTitle: "Kies waar u heen wilt.",
+      consultKicker: "{brand} · Advies & projectondersteuning",
+      consultCardTitle: "Waarmee ik kan helpen",
+      profileKicker: "Over {name}",
+      profileTitle: "Techniek voor de energietransitie.",
+      expertiseKicker: "{brand} · Expertise",
+      expertiseTitle: "Waar {brand} aan werkt.",
+      experienceKicker: "{brand} · Ervaring",
+      experienceTitle: "Waar Essam heeft gewerkt.",
+      researchKicker: "{brand} · Onderzoek",
+      researchTitle: "Geselecteerde projecten.",
+      educationKicker: "{brand} · Opleiding",
+      educationTitle: "Vijf universiteiten. Zes talen.",
+      languagesTitle: "Talen",
+      certsTitle: "Certificaten",
+      contactKicker: "Contact met {brand}",
+      contactTitle: "Laten we samen de energie van morgen bouwen.",
+      contactText: "Beschikbaar voor advies, projectondersteuning op korte en lange termijn, engineeringfuncties en samenwerkingen in vermogenselektronica, energieopslag en hernieuwbare energie.",
+      foundedBy: "Opgericht door {name}",
+      portraitAlt: "Portret van {name}",
+      btnConsult: "Vraag advies aan",
+      btnProject: "Bespreek een project",
+      btnMore: "Meer ontdekken",
+      btnCv: "Download cv",
+      btnEmail: "Mail {brand}",
+      backHome: "Terug naar home",
+      engage: {
+        title: "Manieren van samenwerken",
+        consultIntro: "Niet alleen advies: {brand} kan uw project ook enkele weken of voor langere tijd ondersteunen.",
+        expertiseIntro: "Haal deze expertise in uw team, voor één vraag, een kort project of een langdurige samenwerking.",
+        researchIntro: "Samenwerking in onderzoek en ontwikkeling: {brand} kan aansluiten bij R&D-projecten voor een korte sprint of voor de lange termijn.",
+        choose: "Kies deze optie",
+        start: "Start een aanvraag"
+      },
+      form: {
+        contactingAs: "Ik neem contact op als",
+        company: "Bedrijf",
+        private: "Particulier",
+        fullName: "Volledige naam *",
+        companyName: "Bedrijfsnaam *",
+        email: "E-mail *",
+        phone: "Telefoonnummer *",
+        support: "Soort ondersteuning",
+        topic: "Onderwerp",
+        message: "Beschrijf uw probleem, idee of project *",
+        messagePh: "Om welke installatie of welk systeem gaat het, wat gebeurt er en wat wilt u bereiken? Vermeld bij projectondersteuning de gewenste startdatum en duur.",
+        send: "Verstuur aanvraag",
+        sending: "Bezig met versturen…",
+        note: "Uw gegevens worden alleen gebruikt om op uw aanvraag te reageren.",
+        sentTitle: "✓ Uw aanvraag is al verstuurd.",
+        sentText: "{brand} antwoordt u per e-mail. U kunt na 24 uur een nieuwe aanvraag versturen."
       }
     },
 
@@ -302,6 +374,145 @@ window.I18N = {
   },
 
   content: {
+    // -------------------------------------------------------- Dutch
+    nl: {
+      brandLine: "Elektrotechniek & advies",
+      title: "Adviserend elektrotechnisch testingenieur",
+      headline: "Vermogenselektronica · Hoogspanningstesten · Energieopslag · Hernieuwbare energie",
+      location: "Arnhem, Nederland",
+      tagline: "Hier worden ideeën ontwikkeld, problemen opgelost en concepten werkelijkheid.",
+      intro:
+        "Essam Arifi is adviserend elektrotechnisch testingenieur. Hij helpt bedrijven en particulieren ideeën om te zetten in werkende systemen en elektrische problemen op te lossen op het gebied van vermogenselektronica, hoogspanningstransformatoren, machines en generatoren met hoog vermogen, batterijopslag en hernieuwbare energie.",
+      consult: {
+        heading: "Een elektrische uitdaging? Laten we die oplossen.",
+        text: "Beschrijf uw probleem, idee of project en ik reageer per e-mail.",
+        services: [
+          "Elektrisch testen & inbedrijfstelling",
+          "Storingszoeken & faalanalyse",
+          "Ontwerpreview van vermogenselektronica & energieopslag",
+          "Hoogspanningstransformatoren, machines & generatoren",
+          "Vragen over hernieuwbare energie & netaansluiting",
+          "Projectondersteuning op korte en lange termijn"
+        ],
+        topics: ["Testen", "Storingszoeken", "Ontwerp / ontwikkeling", "Idee of prototype", "Overig"],
+        engagements: [
+          {
+            title: "Advies",
+            duration: "Enkele uren tot enkele dagen",
+            text: "Deskundig advies over een concrete vraag: een testresultaat, een storing, een ontwerpkeuze of een nieuw idee.",
+            points: ["Sessie op afstand of op locatie", "Heldere schriftelijke aanbevelingen"]
+          },
+          {
+            title: "Projectondersteuning korte termijn",
+            duration: "Enkele weken tot 3 maanden",
+            text: "Praktisch engineeringwerk voor een afgebakende taak, van de eerste meting tot het eindresultaat.",
+            points: ["Testcampagnes & inbedrijfstelling", "Storingszoeken & faalanalyse", "Ontwerpreviews & prototypes"]
+          },
+          {
+            title: "Projectondersteuning lange termijn",
+            duration: "3 maanden en langer",
+            text: "Een ingenieur in uw projectteam, van concept via ontwikkeling en testen tot validatie.",
+            points: ["Doorlopende ondersteuning bij ontwikkeling & R&D", "Testplanning en technische rapportage", "Inzet in deeltijd of voltijd"]
+          }
+        ]
+      },
+      about: [
+        "Ik ben Essam Arifi, elektrotechnisch ingenieur met een focus op de technologieën die de energietransitie mogelijk maken: vermogensomzetting, batterijopslag en de testen die aantonen dat net- en opwekinstallaties veilig en betrouwbaar zijn.",
+        "Momenteel werk ik als Electrical Test & Maintenance Engineer bij KEMA Labs in Arnhem. Daarvoor was ik elektrotechnisch testingenieur bij ENERCON, een fabrikant van windturbines, en onderzoeker aan de Technische Universiteit Eindhoven, waar ik een verbonden, slim batterijmanagementsysteem ontwikkelde met actieve DC-DC-celbalancering en cloudgebaseerde AI om de levensduur en betrouwbaarheid van batterijen te verhogen.",
+        "Mijn opleiding omvat vijf universiteiten in China, Frankrijk, Italië en Duitsland, met elektrotechniek en automatisering, aandrijving en besturing van elektrische voertuigen, en vermogenselektronica. Ik werk in zes talen."
+      ],
+      glance: [
+        { label: "Huidige functie", value: "Electrical Test & Maintenance Engineer, KEMA Labs" },
+        { label: "Focus", value: "Ontwikkeling in vermogenselektronica, hoogspanningstransformatoren, machines/generatoren met hoog vermogen, energieopslag en groene hernieuwbare energie" },
+        { label: "Loopbaan", value: "Adviserend elektrotechnisch testingenieur" },
+        { label: "Talen", value: "Arabisch, Engels, Chinees, Duits, Frans, Italiaans" }
+      ],
+      stats: [
+        { label: "Jaar in techniek & onderzoek" },
+        { label: "Landen van studie & werk" },
+        { label: "Universiteiten" },
+        { label: "Werktalen" }
+      ],
+      expertise: [
+        { title: "Vermogenselektronica", text: "DC-DC-omzetters, DC-AC-/AC-DC-omvormers en vermogensomzetting voor opslag en opwekking." },
+        { title: "Batterijopslag", text: "Batterijmanagementsystemen, actieve celbalancering en toestandsschatting van batterijen (UKF)." },
+        { title: "Wind & hernieuwbare energie", text: "Ervaring met elektrisch testen in de windenergiesector bij ENERCON." },
+        { title: "Elektrisch testen & onderhoud", text: "Uitvoeren van testen, onderhoud van apparatuur, observatie en technische rapportage bij KEMA Labs." },
+        { title: "E-mobiliteitssystemen", text: "Aandrijving en besturing van elektrische voertuigen, vanuit de opleiding aan de École Centrale de Nantes." },
+        { title: "Slimme & verbonden systemen", text: "Cloudverbonden hardware en AI-ondersteunde monitoring voor een langere levensduur van apparatuur." }
+      ],
+      experience: [
+        { role: "Electrical Test & Maintenance Engineer", period: "okt. 2025 — heden", location: "Arnhem, Nederland" },
+        { role: "Elektrotechnisch testingenieur", period: "feb. 2025 — apr. 2025", location: "Nederland" },
+        {
+          role: "Elektrotechnisch ingenieur-onderzoeker",
+          company: "Technische Universiteit Eindhoven",
+          period: "nov. 2023 — jan. 2025",
+          location: "Eindhoven, Nederland",
+          points: [
+            "Ontwikkeling van een verbonden, slim batterijmanagementsysteem (BMS) met actieve DC-DC-celbalancering.",
+            "Integratie van cloudgebaseerde AI-diensten en uitgebreidere hardwaremogelijkheden voor een langere levensduur en hogere betrouwbaarheid van batterijen."
+          ]
+        },
+        {
+          role: "Onderzoeksassistent (Hiwi)",
+          company: "Universiteit van Kiel",
+          period: "jan. 2023 — apr. 2023",
+          location: "Kiel, Duitsland",
+          points: [
+            "Werk aan DC-DC- en DC-AC-omzetters.",
+            "Toestandsschatting van batterijen met niet-lineaire unscented filtering op een RRC-batterijmodel."
+          ]
+        },
+        {
+          role: "Elektrotechnisch ingenieur (stagiair)",
+          period: "dec. 2020 — jun. 2021",
+          location: "Maleisië",
+          points: ["Engineeringstage van zeven maanden die de basis vormde voor mijn bachelorscriptie."]
+        },
+        {
+          role: "Research & Development Engineer",
+          period: "jan. 2018 — sep. 2020",
+          location: "Peking, China",
+          points: ["Ontwikkeling van printers."]
+        }
+      ],
+      projects: [
+        {
+          title: "Verbonden slim batterijmanagementsysteem",
+          org: "Technische Universiteit Eindhoven",
+          description: "BMS met actieve DC-DC-celbalancering en cloudgebaseerde AI-diensten, ontworpen om de levensduur en betrouwbaarheid van batterijen in energieopslagtoepassingen te verlengen.",
+          tags: ["BMS", "Actieve balancering", "Vermogenselektronica", "AI"]
+        },
+        {
+          title: "Niet-lineaire toestandsschatting van batterijen",
+          org: "Universiteit van Kiel",
+          description: "Unscented filtering toegepast op een RRC-batterijmodel, naast werk aan DC-DC- en DC-AC-omzetters.",
+          tags: ["UKF", "Batterijmodellering", "Omzetters"]
+        },
+        {
+          title: "Scriptie industriële stage",
+          org: "ABB Maleisië",
+          description: "Bachelorscriptie over het engineeringwerk en de lessen uit een stage van zeven maanden bij ABB.",
+          tags: ["Scriptie", "Industrie"]
+        }
+      ],
+      education: [
+        { degree: "MEng, Elektrotechniek en Informatietechnologie", school: "Universiteit van Kiel", place: "Duitsland" },
+        { degree: "Masterstudie, Wiskunde en Informatica", place: "Italië" },
+        { degree: "MEng, Aandrijf- en besturingssystemen voor elektrische voertuigen", place: "Frankrijk" },
+        { degree: "BEng, Elektrotechniek en Automatisering", place: "China" },
+        { degree: "Diploma, Elektronica en Informatietechniek", place: "China" }
+      ],
+      languages: [
+        { name: "Arabisch", note: "Moedertaal" },
+        { name: "Engels", note: "Volledig professioneel" },
+        { name: "Chinees", note: "Volledig professioneel" },
+        { name: "Duits", note: "Beperkt professioneel" },
+        { name: "Frans", note: "Beperkt professioneel" },
+        { name: "Italiaans", note: "Basiskennis" }
+      ]
+    },
     // -------------------------------------------------------- Arabic
     ar: {
       brandLine: "هندسة كهربائية واستشارات",

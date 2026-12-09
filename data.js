@@ -1,6 +1,6 @@
 // ============================================================
 //  All portfolio content lives here (in English).
-//  Arabic, German and French versions of this text are in i18n.js.
+//  Dutch, Arabic, German and French versions of this text are in i18n.js.
 //  Empty lists/fields are hidden automatically.
 // ============================================================
 window.PROFILE = {
