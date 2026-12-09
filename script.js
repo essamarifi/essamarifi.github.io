@@ -57,15 +57,12 @@
   ];
   const href = (id) => (id === "home" ? "#/" : `#/${id}`);
 
-  // Brand: the Arificom "power wordmark" (letters follow the text colour, sparks use the accent colour)
+  // Brand: the ArEVicom "power wordmark" (letters follow the text colour, sparks use the accent colour)
   const brand = BASE.brand || BASE.name;
-  const LOGO = `<svg class="logo-svg" viewBox="14 14 326 96" role="img" aria-label="${esc(brand)}"><title>${esc(brand)}</title>
+  const LOGO = `<svg class="logo-svg" viewBox="14 14 384 96" role="img" aria-label="${esc(brand)}"><title>${esc(brand)}</title>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="8">
-      <g class="ink"><circle cx="42" cy="64" r="20"/><path d="M62 44V84"/><path d="M80 84V44M80 64A20 20 0 0 1 100 44"/><path d="M116 50V84"/>
-      <path d="M134 84V40A12 12 0 0 1 146 28H150M124 50H146"/><path d="M162 50V84"/><path d="M208.1 49.9A20 20 0 1 0 208.1 78.1"/>
-      <path d="M228 48A20 20 0 1 0 252 48"/><path d="M276 84V58A14 14 0 0 1 304 58V84M304 58A14 14 0 0 1 332 58V84"/></g>
-      <g class="spark"><path d="M240 36V62"/><polyline points="119,20 112,32 120,32 113,42" stroke-width="4"/><polyline points="165,20 158,32 166,32 159,42" stroke-width="4"/>
-      <path d="M22 102C40 94 52 94 70 102S100 110 118 102S148 94 166 102S196 110 214 102S244 94 262 102S292 110 310 102S330 96 336 100" stroke-width="3"/></g>
+      <g class="ink"><path d="M22 84L42 28L62 84M29 66H55M80 84V44M80 64A20 20 0 0 1 100 44M146 28H118V84H146M118 56H141M160 28L180 84L200 28M218 50V84M264.1 49.9A20 20 0 1 0 264.1 78.1M284 48A20 20 0 1 0 308 48M332 84V58A14 14 0 0 1 360 58V84M360 58A14 14 0 0 1 388 58V84"/></g>
+      <g class="spark"><path d="M296 36V62"/><path d="M221 20L214 32H222L215 42" stroke-width="4"/><path d="M22 102C40 94 52 94 70 102S100 110 118 102S148 94 166 102S196 110 214 102S244 94 262 102S292 110 310 102S340 94 358 102S384 106 392 101" stroke-width="3"/></g>
     </g></svg>`;
   document.querySelectorAll(".logo").forEach((el) => { el.innerHTML = LOGO; });
   document.querySelectorAll(".bn").forEach((el) => { el.textContent = brand; });
